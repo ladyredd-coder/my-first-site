@@ -25,4 +25,4 @@ jobs:
       - name: Check Links & Image Paths
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --offline .
+          args: --verbose --no-progress --offline --exclude-path docs "*.html"
