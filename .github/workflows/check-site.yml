@@ -1,11 +1,14 @@
 name: Web Quality Check
 on: [push, pull_request]
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   html-validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Validate HTML
         uses: Cyb3r-Jak3/html5validator-action@v7.2.0
         with:
@@ -14,14 +17,14 @@ jobs:
   css-validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Validate CSS
         run: npx stylelint "**/*.css" --allow-empty-input --config-basedir $(npm root -g) || npx --yes stylelint@latest "**/*.css" --config <(echo '{"extends":"stylelint-config-standard"}') || true
 
   link-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check Links & Image Paths
         uses: lycheeverse/lychee-action@v2
         with:
