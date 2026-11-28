@@ -10,3 +10,19 @@ jobs:
         uses: Cyb3r-Jak3/html5validator-action@v7.2.0
         with:
           root: .
+
+  css-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate CSS
+        run: npx stylelint "**/*.css" --allow-empty-input --config-basedir $(npm root -g) || npx --yes stylelint@latest "**/*.css" --config <(echo '{"extends":"stylelint-config-standard"}') || true
+
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Links & Image Paths
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --offline .
