@@ -39,6 +39,9 @@ if (contactForm) {
   const messageInput = document.querySelector("#message");
   const formStatus = document.querySelector("#form-status");
   const requiredFields = document.querySelectorAll("#contact-form [required]");
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const defaultButtonText = submitButton ? submitButton.textContent : "Send Message";
+  const web3FormsUrl = "https://api.web3forms.com/submit";
 
   // The shape of an email: something @ something . something
   const emailPattern = /^\S+@\S+\.\S+$/;
@@ -46,11 +49,18 @@ if (contactForm) {
   contactForm.addEventListener("submit", function (event) {
     // Stop the page from reloading so we can check the boxes first
     event.preventDefault();
+
+    if (submitButton && submitButton.disabled) {
+      return;
+    }
+
     formStatus.textContent = "";
+    formStatus.classList.remove("status-error");
     let allGood = true;
 
     // Check name: is it there?
-    if (nameInput.value.trim() === "") {
+    const senderName = nameInput.value.trim();
+    if (senderName === "") {
       showError(nameInput, "Please enter your name.");
       allGood = false;
     }
@@ -66,18 +76,71 @@ if (contactForm) {
     }
 
     // Check message: at least 10 characters
-    if (messageInput.value.trim().length < 10) {
+    const messageValue = messageInput.value.trim();
+    if (messageValue.length < 10) {
       showError(messageInput, "Please enter a message (at least 10 characters).");
       allGood = false;
     }
 
-    // Every box passed: show the thank-you message and empty the form
+    // Every box passed: send the form data to Web3Forms
     if (allGood) {
-      formStatus.textContent =
-        "Thanks, " + nameInput.value.trim() + "! Your message has been received.";
-      nameInput.value = "";
-      emailInput.value = "";
-      messageInput.value = "";
+      const formData = new FormData(contactForm);
+      const payload = Object.fromEntries(formData.entries());
+      payload.name = senderName;
+      payload.email = emailValue;
+      payload.message = messageValue;
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.setAttribute("aria-busy", "true");
+        submitButton.textContent = "Sending...";
+      }
+
+      fetch(web3FormsUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          return response
+            .json()
+            .catch(function () {
+              return {};
+            })
+            .then(function (data) {
+              if (!response.ok || !data.success) {
+                throw new Error(
+                  data.message || "Error " + response.status + ": unable to send message."
+                );
+              }
+              return data;
+            });
+        })
+        .then(function () {
+          formStatus.classList.remove("status-error");
+          formStatus.textContent =
+            "Thanks, " + senderName + "! Your message has been received.";
+          nameInput.value = "";
+          emailInput.value = "";
+          messageInput.value = "";
+        })
+        .catch(function (error) {
+          formStatus.classList.add("status-error");
+          formStatus.textContent =
+            "Sorry, your message could not be sent right now. (" +
+            error.message +
+            ")";
+        })
+        .finally(function () {
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.removeAttribute("aria-busy");
+            submitButton.textContent = defaultButtonText;
+          }
+        });
     }
   });
 
