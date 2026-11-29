@@ -1,6 +1,25 @@
-# My First Website
+# Welcome to My First Website! 👋
 
-This is my site for **DEV.140 Web Development at Campus**, where I am working toward my **Associate of Science in Information Technology (ASIT)**. It is a multi-page site that I am building a little more each week.
+Hey there! Thanks for stopping by my repository.
+
+I'm currently a student at **Campus** (formerly MTI) pursuing my **Associate of Science in Information Technology (ASIT)**. This project is a huge milestone for me, as it represents the **official Capstone project** for my **DEV.140 Web Development** course, bringing together everything I've learned from start to finish! It is a multi-page site that I am building a little more each week.
+
+## 🎓 The Capstone Project
+
+This site serves as the culmination of the entire DEV.140 curriculum. Rather than just following tutorials, the goal of this build is to put theoretical knowledge into practical action by designing, structuring, and styling a fully functional website from scratch.
+
+**Core skills highlighted in this build:**
+
+- **HTML:** Semantic architecture, accessible page flow, and content organization.
+- **CSS:** Responsive styling, modern layouts, and visual design fundamentals.
+- **JavaScript:** Dynamic behavior, client-side interactions, and functionality.
+- **Version Control & Terminal Workflow:** Managing code versions, commit histories, and repository tracking using Git and GitHub.
+
+## 💡 The Big Picture
+
+Every great technologist starts with a first line of code. This repository isn't just a class requirement; it is a launchpad for my hands-on portfolio as I work toward finishing my degree and mastering tech infrastructure from the ground up.
+
+_Constructive feedback, tips, and suggestions are always welcome. Feel free to explore the files or open an issue!_
 
 ## What is in it so far
 
@@ -18,7 +37,8 @@ This is my site for **DEV.140 Web Development at Campus**, where I am working to
 - **JavaScript** in scripts/script.js, a separate file linked at the bottom of every page
 - A **menu button** that opens and closes the navigation on small screens, using `querySelector`, `addEventListener`, `classList.toggle`, and `aria-expanded`
 - **Contact form validation** that stops an empty or invalid submit with `preventDefault`, writes error messages into the page instead of using `alert()`, and clears each error as the visitor types
-- **Live GitHub Profile card (`fetch` and JSON)** on the Projects page that pulls live repository data from the GitHub REST API (`https://api.github.com/users/ladyredd-coder`) with `.catch()` error handling
+- A **contact form that sends real messages** through Web3Forms: once every box passes the checks, JavaScript sends the form with `fetch`, disables the button while it sends, and shows a thank-you message, or a friendly error message if the message can't be sent
+- A **GitHub profile card** on the Projects page that uses `fetch` with the free GitHub API to show my name, username, and number of public repositories, with error handling using `response.ok` and `.catch`
 
 ## Accessibility fixes
 
@@ -36,18 +56,18 @@ WAVE shows 0 errors and 0 contrast errors on my Home, Projects, and About pages,
 
 ## Color palette
 
-| Role | Hex | Used for | Contrast (WebAIM) |
-|---|---|---|---|
-| Primary | #241773 | text, links, button, form borders | 13.59 to 1 on #F7F7FB, 12.28 to 1 on #EEEAF8, 14.53 to 1 on white |
-| Accent | #9E7C0C | large heading, borders, focus ring (never small text) | 3.67 to 1 on #F7F7FB, 3.32 to 1 on #EEEAF8 |
-| Neutral | #F7F7FB | page background | |
-| Surface | #EEEAF8 | cards and form section | |
-| White | #FFFFFF | button text, form box fill | 14.53 to 1 with primary |
-| Error | #B3261E | error messages | 5.52 to 1 on #EEEAF8 |
+| Role    | Hex     | Used for                                              | Contrast (WebAIM)                                                  |
+| ------- | ------- | ----------------------------------------------------- | ------------------------------------------------------------------ |
+| Primary | #241773 | text, links, button, form borders                     | 13.59 to 1 on #F7F7FB, 12.28 to 1 on #EEEAF8, 14.53 to 1 on white  |
+| Accent  | #9E7C0C | large heading, borders, focus ring (never small text) | 3.67 to 1 on #F7F7FB, 3.32 to 1 on #EEEAF8                         |
+| Neutral | #F7F7FB | page background                                       |                                                                    |
+| Surface | #EEEAF8 | cards and form section                                |                                                                    |
+| White   | #FFFFFF | button text, form box fill                            | 14.53 to 1 with primary                                            |
+| Error   | #B3261E | error messages                                        | 5.52 to 1 on #EEEAF8                                               |
 
 ## What is coming
 
-**Final polish, expanded project showcases, and completing my capstone portfolio** as the course wraps up
+**Final polish and testing on every page, and my showcase presentation** as the course wraps up
 
 ## Live site
 
