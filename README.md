@@ -39,6 +39,10 @@ _Constructive feedback, tips, and suggestions are always welcome. Feel free to e
 - **Contact form validation** that stops an empty or invalid submit with `preventDefault`, writes error messages into the page instead of using `alert()`, and clears each error as the visitor types
 - A **contact form that sends real messages** through Web3Forms: once every box passes the checks, JavaScript sends the form with `fetch`, disables the button while it sends, and shows a thank-you message, or a friendly error message if the message can't be sent
 - A **GitHub profile card** on the Projects page that uses `fetch` with the free GitHub API to show my name, username, and number of public repositories, with error handling using `response.ok` and `.catch`
+- **Split Hero Layouts:** Side-by-side Flexbox hero banners on the Home and About pages pairing my headshot with introductory text and call-to-action buttons (View My Projects and Contact Me)
+- **Persistent Dark / Light Mode Toggle:** A theme switcher in the navigation bar that toggles body.dark CSS variables and remembers the visitor's choice across pages using localStorage and aria-pressed
+- **Interactive Project Showcase & Category Filter:** A responsive CSS Grid of real projects (DEV.140 Portfolio Website, README Builder CLI Tool, and It's a Girl's World!) on the Projects page with preview screenshots, technology tags, and JavaScript filter buttons (All, Web Dev, IT & Scripting)
+- **Interactive IT & Dev Toolkit Tabs:** Clickable skill category tabs (Frontend & Web, Linux & CLI, Hardware & Support) on the About page that dynamically switch visible panels using querySelectorAll, dataset, and aria-pressed
 
 ## Accessibility fixes
 
@@ -65,10 +69,21 @@ WAVE shows 0 errors and 0 contrast errors on my Home, Projects, and About pages,
 | White   | #FFFFFF | button text, form box fill                            | 14.53 to 1 with primary                                            |
 | Error   | #B3261E | error messages                                        | 5.52 to 1 on #EEEAF8                                               |
 
+### Dark Mode Palette (`body.dark`)
+
+| Role    | Hex     | Used for                                    |
+| ------- | ------- | ------------------------------------------- |
+| Neutral | #121026 | dark page background                        |
+| Surface | #1E1A3D | dark cards and form section                 |
+| Primary | #F7F7FB | light text, links, buttons, form borders    |
+| Accent  | #F2C94C | large heading, borders, focus ring          |
+| White   | #2A2554 | form input and secondary button background  |
+| Error   | #FFB4A9 | high-contrast error messages in dark mode   |
+
 ## What is coming
 
 **Final polish and testing on every page, and my showcase presentation** as the course wraps up
 
 ## Live site
 
-https://ladyredd-coder.github.io/my-first-site/
+<https://ladyredd-coder.github.io/my-first-site/>

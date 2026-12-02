@@ -2,28 +2,98 @@
 const menuToggle = document.querySelector("#menu-toggle");
 const navList = document.querySelector("#nav-list");
 
-// Only run if both pieces exist on this page
 if (menuToggle && navList) {
   menuToggle.addEventListener("click", function () {
-    // toggle adds the "open" class if it is missing, removes it if it is there
     const isOpen = navList.classList.toggle("open");
-    // Tell screen readers whether the menu is open right now
     menuToggle.setAttribute("aria-expanded", isOpen);
-    // Change the button words so they match what a click will do next
     menuToggle.textContent = isOpen ? "✕ Close" : "☰ Menu";
   });
 }
 
-// 2. Contact form checker
+// 2. Dark / Light Mode toggle with localStorage persistence
+const themeToggle = document.querySelector("#theme-toggle");
 
-// Put a message in a box's error paragraph (the box's id plus "-error")
+if (themeToggle) {
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+    themeToggle.setAttribute("aria-pressed", "true");
+    themeToggle.textContent = "☀️ Light Mode";
+  }
+
+  themeToggle.addEventListener("click", function () {
+    const isDark = document.body.classList.toggle("dark");
+    themeToggle.setAttribute("aria-pressed", isDark);
+    themeToggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  });
+}
+
+// 3. Projects category filter (runs on projects.html)
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+
+if (filterButtons.length > 0 && projectCards.length > 0) {
+  filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const selectedFilter = button.dataset.filter;
+
+      filterButtons.forEach(function (btn) {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+
+      projectCards.forEach(function (card) {
+        if (
+          selectedFilter === "all" ||
+          card.dataset.category === selectedFilter
+        ) {
+          card.hidden = false;
+        } else {
+          card.hidden = true;
+        }
+      });
+    });
+  });
+}
+
+// 4. IT & Dev Toolkit tabs (runs on about.html)
+const tabButtons = document.querySelectorAll(".tab-btn");
+const tabPanels = document.querySelectorAll(".tab-panel");
+
+if (tabButtons.length > 0 && tabPanels.length > 0) {
+  tabButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const targetTab = button.dataset.tab;
+
+      tabButtons.forEach(function (btn) {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+
+      tabPanels.forEach(function (panel) {
+        if (panel.dataset.panel === targetTab) {
+          panel.hidden = false;
+        } else {
+          panel.hidden = true;
+        }
+      });
+    });
+  });
+}
+
+// 5. Contact form validation & Web3Forms submission (runs on about.html)
 function showError(field, message) {
   const error = document.querySelector("#" + field.id + "-error");
   error.textContent = message;
   field.setAttribute("aria-invalid", "true");
 }
 
-// Empty the message and mark the box as okay again
 function clearError(field) {
   const error = document.querySelector("#" + field.id + "-error");
   error.textContent = "";
@@ -32,22 +102,22 @@ function clearError(field) {
 
 const contactForm = document.querySelector("#contact-form");
 
-// Only run if this page has the contact form (it is only on about.html)
 if (contactForm) {
   const nameInput = document.querySelector("#name");
   const emailInput = document.querySelector("#email");
+  const subjectInput = document.querySelector("#subject");
   const messageInput = document.querySelector("#message");
   const formStatus = document.querySelector("#form-status");
   const requiredFields = document.querySelectorAll("#contact-form [required]");
   const submitButton = contactForm.querySelector('button[type="submit"]');
-  const defaultButtonText = submitButton ? submitButton.textContent : "Send Message";
+  const defaultButtonText = submitButton
+    ? submitButton.textContent
+    : "Send Message";
   const web3FormsUrl = "https://api.web3forms.com/submit";
 
-  // The shape of an email: something @ something . something
   const emailPattern = /^\S+@\S+\.\S+$/;
 
   contactForm.addEventListener("submit", function (event) {
-    // Stop the page from reloading so we can check the boxes first
     event.preventDefault();
 
     if (submitButton && submitButton.disabled) {
@@ -58,14 +128,12 @@ if (contactForm) {
     formStatus.classList.remove("status-error");
     let allGood = true;
 
-    // Check name: is it there?
     const senderName = nameInput.value.trim();
     if (senderName === "") {
       showError(nameInput, "Please enter your name.");
       allGood = false;
     }
 
-    // Check email: is it there, then is it the right shape?
     const emailValue = emailInput.value.trim();
     if (emailValue === "") {
       showError(emailInput, "Please enter your email address.");
@@ -75,19 +143,29 @@ if (contactForm) {
       allGood = false;
     }
 
-    // Check message: at least 10 characters
-    const messageValue = messageInput.value.trim();
-    if (messageValue.length < 10) {
-      showError(messageInput, "Please enter a message (at least 10 characters).");
+    const subjectValue = subjectInput ? subjectInput.value.trim() : "";
+    if (subjectInput && subjectValue === "") {
+      showError(subjectInput, "Please enter a subject.");
       allGood = false;
     }
 
-    // Every box passed: send the form data to Web3Forms
+    const messageValue = messageInput.value.trim();
+    if (messageValue.length < 10) {
+      showError(
+        messageInput,
+        "Please enter a message (at least 10 characters).",
+      );
+      allGood = false;
+    }
+
     if (allGood) {
       const formData = new FormData(contactForm);
       const payload = Object.fromEntries(formData.entries());
       payload.name = senderName;
       payload.email = emailValue;
+      if (subjectInput) {
+        payload.subject = subjectValue;
+      }
       payload.message = messageValue;
 
       if (submitButton) {
@@ -100,9 +178,9 @@ if (contactForm) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Accept: "application/json"
+          Accept: "application/json",
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
       })
         .then(function (response) {
           return response
@@ -113,7 +191,8 @@ if (contactForm) {
             .then(function (data) {
               if (!response.ok || !data.success) {
                 throw new Error(
-                  data.message || "Error " + response.status + ": unable to send message."
+                  data.message ||
+                    "Error " + response.status + ": unable to send message.",
                 );
               }
               return data;
@@ -125,6 +204,9 @@ if (contactForm) {
             "Thanks, " + senderName + "! Your message has been received.";
           nameInput.value = "";
           emailInput.value = "";
+          if (subjectInput) {
+            subjectInput.value = "";
+          }
           messageInput.value = "";
         })
         .catch(function (error) {
@@ -144,7 +226,6 @@ if (contactForm) {
     }
   });
 
-  // Typing in a box clears that box's error
   requiredFields.forEach(function (field) {
     field.addEventListener("input", function () {
       clearError(field);
@@ -152,25 +233,20 @@ if (contactForm) {
   });
 }
 
-// 3. GitHub profile card: live data from the free GitHub API (optional bonus)
+// 6. GitHub profile card: live data from the free GitHub API (runs on projects.html)
 const githubStatus = document.querySelector("#github-status");
 
-// Only run if this page has the card (it is only on projects.html)
 if (githubStatus) {
   const githubUrl = "https://api.github.com/users/ladyredd-coder";
 
-  // fetch places the order and hands back a promise (the buzzer)
   fetch(githubUrl)
     .then(function (response) {
-      // The package arrived, but is it the right one? A 404 or 403 is not ok
       if (!response.ok) {
         throw new Error("Error " + response.status);
       }
-      // Open the package so we can read what is inside
       return response.json();
     })
     .then(function (data) {
-      // Dot paths: start at data, then open the drawer we want
       githubStatus.textContent =
         data.name +
         " (" +
@@ -180,7 +256,6 @@ if (githubStatus) {
         " public repositories on GitHub.";
     })
     .catch(function (error) {
-      // The truck never arrived (no internet, bad address) or the package was wrong
       githubStatus.textContent =
         "Sorry, my GitHub information isn't available right now. (" +
         error.message +

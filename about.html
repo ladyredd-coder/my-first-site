@@ -19,14 +19,23 @@
 
   <body>
     <header>
-      <h1>Hello, I'm Jalisa</h1>
+      <h1>Building the Web, One Line of Code at a Time</h1>
     </header>
 
-    <!-- Navigation Section: Links to all three pages of your website -->
     <nav>
-      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
-        ☰ Menu
-      </button>
+      <div class="nav-controls">
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-list"
+        >
+          ☰ Menu
+        </button>
+        <button id="theme-toggle" type="button" aria-pressed="false">
+          🌙 Dark Mode
+        </button>
+      </div>
       <ul id="nav-list">
         <li><a href="index.html">Home</a></li>
         <li><a href="projects.html">Projects</a></li>
@@ -35,29 +44,34 @@
     </nav>
 
     <main class="about-layout">
-      <section id="intro">
-        <h2>More About Me</h2>
-        <img
-          class="profile-pic"
-          src="images/jalisa_headshot_image.jpg"
-          alt="Jalisa Franklin smiling in a gray blazer, framed by a green #OpenToWork banner"
-          width="800"
-          height="800"
-        />
-        <p>
-          I thrive on problem-solving, active listening, and working directly
-          with technology to create functional, practical solutions that help
-          others.
-        </p>
+      <section id="intro" class="hero">
+        <div class="hero-text">
+          <h2>More About Me</h2>
+          <p>
+            I thrive on problem-solving, active listening, and working directly
+            with technology to create functional, practical solutions that help
+            others.
+          </p>
 
-        <h3 class="topic">My Hobbies</h3>
-        <ul>
-          <li>Exploring new technologies and practicing coding in VS Code</li>
-          <li>
-            Organizing community celebrations and decorating themed events
-          </li>
-          <li>Spending time outdoors and visiting family-oriented parks</li>
-        </ul>
+          <h3 class="topic">My Hobbies</h3>
+          <ul>
+            <li>Exploring new technologies and practicing coding in VS Code</li>
+            <li>
+              Organizing community celebrations and decorating themed events
+            </li>
+            <li>Spending time outdoors and visiting family-oriented parks</li>
+          </ul>
+        </div>
+
+        <div class="hero-image">
+          <img
+            class="profile-pic"
+            src="images/jalisa_headshot_image.jpg"
+            alt="Jalisa Franklin smiling in a gray blazer, framed by a green #OpenToWork banner"
+            width="800"
+            height="800"
+          />
+        </div>
       </section>
 
       <section class="card">
@@ -85,26 +99,158 @@
         </p>
       </section>
 
+      <section id="toolkit" class="card">
+        <h2>My IT &amp; Dev Toolkit</h2>
+        <p>
+          Select a category below to explore my hands-on technical skills,
+          tools, and certifications in progress.
+        </p>
+
+        <div class="filter-bar" role="group" aria-label="Filter toolkit skills">
+          <button
+            type="button"
+            class="tab-btn active"
+            data-tab="web"
+            aria-pressed="true"
+          >
+            Frontend &amp; Web
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            data-tab="linux"
+            aria-pressed="false"
+          >
+            Linux &amp; CLI
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            data-tab="hardware"
+            aria-pressed="false"
+          >
+            Hardware &amp; Support
+          </button>
+        </div>
+
+        <div class="tab-panel" data-panel="web">
+          <h3>Frontend Web Development</h3>
+          <ul>
+            <li>
+              <strong>Semantic HTML5 &amp; Accessibility:</strong> Building
+              clean document outlines, ARIA attributes, and WCAG AA compliant
+              interfaces.
+            </li>
+            <li>
+              <strong>Responsive CSS3:</strong> Designing mobile-first layouts
+              with Flexbox, CSS Grid, and custom CSS variables.
+            </li>
+            <li>
+              <strong>Interactive JavaScript:</strong> DOM manipulation, event
+              listeners, form validation, and localStorage state management.
+            </li>
+            <li>
+              <strong>Developer Workflow:</strong> Writing and debugging code in
+              VS Code with Git and GitHub version control.
+            </li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" data-panel="linux" hidden>
+          <h3>Linux Administration &amp; Command Line</h3>
+          <ul>
+            <li>
+              <strong>Ubuntu Linux &amp; Virtualization:</strong> Running and
+              configuring Ubuntu environments inside Windows Hyper-V virtual
+              machines.
+            </li>
+            <li>
+              <strong>Command Line &amp; Bash:</strong> File system navigation,
+              permissions management, process monitoring, and shell scripting.
+            </li>
+            <li>
+              <strong>Certification Track:</strong> Preparing for the
+              <strong>LPI Linux Essentials</strong> certification exam.
+            </li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" data-panel="hardware" hidden>
+          <h3>IT Support, Hardware &amp; Troubleshooting</h3>
+          <ul>
+            <li>
+              <strong>Operating Systems:</strong> Windows 11 system
+              configuration, user permissions, and software troubleshooting.
+            </li>
+            <li>
+              <strong>Structured Troubleshooting:</strong> Applying the 7-step
+              CompTIA methodology—from identifying the problem to documenting
+              findings.
+            </li>
+            <li>
+              <strong>Customer-First Support:</strong> Translating technical
+              issues into clear, patient solutions backed by years of client
+              service experience.
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section id="contact" class="card">
         <h2>Contact Me</h2>
         <form id="contact-form" novalidate>
-          <input type="hidden" name="access_key" value="2c8ee77e-d32a-48d5-91c9-51df0ce36f4f" />
-          <input type="checkbox" name="botcheck" tabindex="-1" hidden />
+          <input
+            type="hidden"
+            name="access_key"
+            value="2c8ee77e-d32a-48d5-91c9-51df0ce36f4f"
+          />
+          <label for="botcheck" hidden>Leave this field blank</label>
+          <input type="checkbox" id="botcheck" name="botcheck" hidden />
+
           <div class="field">
             <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required aria-describedby="name-error" />
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              aria-describedby="name-error"
+            />
             <p class="error" id="name-error" aria-live="polite"></p>
           </div>
 
           <div class="field">
             <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required aria-describedby="email-error" />
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              aria-describedby="email-error"
+            />
             <p class="error" id="email-error" aria-live="polite"></p>
           </div>
 
           <div class="field">
+            <label for="subject">Subject:</label>
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              required
+              aria-describedby="subject-error"
+            />
+            <p class="error" id="subject-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
             <label for="message">Message:</label>
-            <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+            <textarea
+              id="message"
+              name="message"
+              required
+              aria-describedby="message-error"
+            ></textarea>
             <p class="error" id="message-error" aria-live="polite"></p>
           </div>
 

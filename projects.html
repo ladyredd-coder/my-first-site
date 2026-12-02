@@ -19,14 +19,23 @@
 
   <body>
     <header>
-      <h1>Hello, I'm Jalisa</h1>
+      <h1>Building the Web, One Line of Code at a Time</h1>
     </header>
 
-    <!-- Navigation Section: Links to all three pages of your website -->
     <nav>
-      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
-        ☰ Menu
-      </button>
+      <div class="nav-controls">
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-list"
+        >
+          ☰ Menu
+        </button>
+        <button id="theme-toggle" type="button" aria-pressed="false">
+          🌙 Dark Mode
+        </button>
+      </div>
       <ul id="nav-list">
         <li><a href="index.html">Home</a></li>
         <li><a href="projects.html">Projects</a></li>
@@ -34,19 +43,141 @@
       </ul>
     </nav>
 
-    <main class="about-layout">
-      <section>
-        <h2>My IT & Web Development Projects</h2>
+    <main>
+      <section id="projects-showcase">
+        <h2>My Projects</h2>
         <p>
-          As an ASIT student, I am building a strong foundation in frontend
-          technologies and hands-on technical environments.
+          Explore what I've been building across web development, scripting, and
+          interactive tools.
         </p>
 
-        <h3>This Website</h3>
-        <p>
-          A multi-page site I am building for my DEV.140 Web Development course.
-          It grows a little more every week.
-        </p>
+        <div
+          class="filter-bar"
+          role="group"
+          aria-label="Filter projects by category"
+        >
+          <button
+            type="button"
+            class="filter-btn active"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="web"
+            aria-pressed="false"
+          >
+            Web Dev
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="it"
+            aria-pressed="false"
+          >
+            IT &amp; Scripting
+          </button>
+        </div>
+
+        <div class="project-grid">
+          <article class="card project-card" data-category="web">
+            <h3>DEV.140 Portfolio Website</h3>
+            <img
+              class="project-preview"
+              src="images/preview-portfolio.png"
+              alt="Screenshot of Jalisa Franklin's portfolio homepage featuring the split hero layout, headshot, and dark mode theme"
+              width="800"
+              height="450"
+            />
+            <p>
+              A responsive, multi-page personal portfolio built from scratch
+              with semantic HTML5, mobile-first CSS Flexbox and Grid, and
+              interactive JavaScript features like a persistent dark mode
+              toggle.
+            </p>
+            <ul class="tech-tags" aria-label="Technologies used">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+            </ul>
+            <div class="project-links">
+              <a
+                href="https://github.com/ladyredd-coder/my-first-site"
+                class="btn btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub
+              </a>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="it">
+            <h3>README Builder CLI Tool</h3>
+            <img
+              class="project-preview"
+              src="images/preview-readme-builder.png"
+              alt="Screenshot of the README Builder CLI Tool repository and validation workflow"
+              width="800"
+              height="450"
+            />
+            <p>
+              A command-line automation tool that prompts for project details
+              and generates a clean, formatted Markdown README file to speed up
+              repository setup.
+            </p>
+            <ul class="tech-tags" aria-label="Technologies used">
+              <li>CLI</li>
+              <li>Scripting</li>
+              <li>Markdown</li>
+            </ul>
+            <div class="project-links">
+              <a
+                href="https://github.com/ladyredd-coder/readme-builder"
+                class="btn btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub
+              </a>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="web">
+            <h3>It's a Girl's World!</h3>
+            <img
+              class="project-preview"
+              src="images/preview-girls-world.png"
+              alt="Screenshot of the It's a Girl's World online sleepover community dashboard project"
+              width="800"
+              height="450"
+            />
+            <p>
+              An interactive Y2K-inspired online sleepover community dashboard
+              featuring live chat rooms, daily affirmations, mood check-ins, and
+              a visual community feed.
+            </p>
+            <ul class="tech-tags" aria-label="Technologies used">
+              <li>React 19</li>
+              <li>TypeScript</li>
+              <li>Tailwind CSS 4</li>
+              <li>Vite 8</li>
+            </ul>
+            <div class="project-links">
+              <a
+                href="https://github.com/ladyredd-coder/its-a-girls-world-chat-site"
+                class="btn btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub
+              </a>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section>
@@ -57,8 +188,8 @@
             outlines and meaningful layout sections.
           </li>
           <li>
-            <strong>Command Line & Linux:</strong> Developing comfort navigating
-            system environments and running terminal tasks.
+            <strong>Command Line &amp; Linux:</strong> Developing comfort
+            navigating system environments and running terminal tasks.
           </li>
           <li>
             <strong>VS Code Efficiency:</strong> Organizing clean file
@@ -67,18 +198,15 @@
           </li>
         </ul>
       </section>
-
-      <!-- GitHub profile card: scripts/script.js fills in the status line with live data -->
-      <section class="card" id="github-card">
-        <h2>My GitHub Profile</h2>
-        <p id="github-status" aria-live="polite">Loading my GitHub profile...</p>
-        <p>
-          <a href="https://github.com/ladyredd-coder">View my profile on GitHub</a>
-        </p>
-      </section>
     </main>
 
     <footer>
+      <p class="footnote">
+        <span id="github-status" aria-live="polite"
+          >Loading my GitHub profile...</span
+        >
+        <a href="https://github.com/ladyredd-coder">View my GitHub profile</a>
+      </p>
       <p>&copy; 2026 Jalisa Franklin. All Rights Reserved.</p>
     </footer>
 
