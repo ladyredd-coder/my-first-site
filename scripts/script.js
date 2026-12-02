@@ -14,16 +14,18 @@ if (menuToggle && navList) {
 const themeToggle = document.querySelector("#theme-toggle");
 
 if (themeToggle) {
+  // If the visitor chose dark mode before, turn it on again right away
   if (localStorage.getItem("theme") === "dark") {
     document.body.classList.add("dark");
-    themeToggle.setAttribute("aria-pressed", "true");
     themeToggle.textContent = "☀️ Light Mode";
   }
 
   themeToggle.addEventListener("click", function () {
+    // toggle adds the "dark" class if it is missing, removes it if it is there
     const isDark = document.body.classList.toggle("dark");
-    themeToggle.setAttribute("aria-pressed", isDark);
+    // The label says what the next click will do
     themeToggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+    // Remember the choice for the next page or visit
     localStorage.setItem("theme", isDark ? "dark" : "light");
   });
 }

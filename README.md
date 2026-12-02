@@ -38,10 +38,10 @@ _Constructive feedback, tips, and suggestions are always welcome. Feel free to e
 - A **menu button** that opens and closes the navigation on small screens, using `querySelector`, `addEventListener`, `classList.toggle`, and `aria-expanded`
 - **Contact form validation** that stops an empty or invalid submit with `preventDefault`, writes error messages into the page instead of using `alert()`, and clears each error as the visitor types
 - A **contact form that sends real messages** through Web3Forms: once every box passes the checks, JavaScript sends the form with `fetch`, disables the button while it sends, and shows a thank-you message, or a friendly error message if the message can't be sent
-- A **GitHub profile card** on the Projects page that uses `fetch` with the free GitHub API to show my name, username, and number of public repositories, with error handling using `response.ok` and `.catch`
+- A **GitHub profile footnote** in the footer of the Projects page that uses `fetch` with the free GitHub API to show my name, username, and live count of public repositories, with error handling using `response.ok` and `.catch`
 - **Split Hero Layouts:** Side-by-side Flexbox hero banners on the Home and About pages pairing my headshot with introductory text and call-to-action buttons (View My Projects and Contact Me)
-- **Persistent Dark / Light Mode Toggle:** A theme switcher in the navigation bar that toggles body.dark CSS variables and remembers the visitor's choice across pages using localStorage and aria-pressed
-- **Interactive Project Showcase & Category Filter:** A responsive CSS Grid of real projects (DEV.140 Portfolio Website, README Builder CLI Tool, and It's a Girl's World!) on the Projects page with preview screenshots, technology tags, and JavaScript filter buttons (All, Web Dev, IT & Scripting)
+- **Persistent Dark / Light Mode Toggle:** A theme switcher in the navigation bar that toggles `body.dark` CSS variables and remembers the visitor's choice across pages using `localStorage`. The button's label changes to say what the next click will do.
+- **Interactive Project Showcase & Category Filter:** A responsive CSS Grid of real projects (DEV.140 Portfolio Website, README Builder: an AI skill with a PowerShell linter, and It's a Girl's World!) on the Projects page with preview screenshots, technology tags, and JavaScript filter buttons (All, Web Dev, IT & Scripting)
 - **Interactive IT & Dev Toolkit Tabs:** Clickable skill category tabs (Frontend & Web, Linux & CLI, Hardware & Support) on the About page that dynamically switch visible panels using querySelectorAll, dataset, and aria-pressed
 
 ## Accessibility fixes

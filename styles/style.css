@@ -468,7 +468,3 @@ button:focus-visible {
 #form-status.status-error {
   color: var(--error);
 }
-
-#github-card {
-  grid-column: 1 / -1;
-}
