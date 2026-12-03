@@ -121,23 +121,31 @@ if (contactForm) {
   const emailPattern = /^\S+@\S+\.\S+$/;
   const minChars = 10;
 
+  // Count only the characters that are not spaces, tabs, or new lines
+  function countCharacters(text) {
+    let count = 0;
+    for (let i = 0; i < text.length; i++) {
+      // trim() turns a space into "", so only real characters get counted
+      if (text[i].trim() !== "") {
+        count = count + 1;
+      }
+    }
+    return count;
+  }
+
   // Live counter: tells the visitor how many more characters the message needs
   function updateMessageCount() {
-    // trim() matches the submit check, so spaces alone do not count
-    const currentLength = messageInput.value.trim().length;
+    const currentLength = countCharacters(messageInput.value);
     const remaining = minChars - currentLength;
 
     if (remaining > 0) {
-      const word = remaining === 1 ? "character" : "characters";
       messageCount.textContent =
         currentLength +
         " / " +
         minChars +
-        " characters (" +
+        " characters (spaces don't count). " +
         remaining +
-        " more " +
-        word +
-        " needed)";
+        " more needed.";
     } else {
       messageCount.textContent =
         currentLength + " characters. That's long enough.";
@@ -187,18 +195,16 @@ if (contactForm) {
     }
 
     const messageValue = messageInput.value.trim();
-    if (messageValue.length < minChars) {
-      const needed = minChars - messageValue.length;
-      const word = needed === 1 ? "character" : "characters";
+    const messageLength = countCharacters(messageValue);
+    if (messageLength < minChars) {
+      const needed = minChars - messageLength;
       showError(
         messageInput,
         "Please enter at least " +
           minChars +
-          " characters (" +
+          " characters, not counting spaces (" +
           needed +
-          " more " +
-          word +
-          " needed).",
+          " more needed).",
       );
       allGood = false;
     }
