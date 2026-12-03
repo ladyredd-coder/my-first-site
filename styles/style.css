@@ -468,3 +468,19 @@ button:focus-visible {
 #form-status.status-error {
   color: var(--error);
 }
+
+/* Live character counter under the message box */
+.char-count {
+  margin: 8px 0 0;
+  font-size: 16px;
+  color: var(--primary);
+}
+
+.char-count.char-short {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.char-count.char-ready {
+  font-weight: 600;
+}

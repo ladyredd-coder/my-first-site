@@ -43,6 +43,7 @@ _Constructive feedback, tips, and suggestions are always welcome. Feel free to e
 - **Persistent Dark / Light Mode Toggle:** A theme switcher in the navigation bar that toggles `body.dark` CSS variables and remembers the visitor's choice across pages using `localStorage`. The button's label changes to say what the next click will do.
 - **Interactive Project Showcase & Category Filter:** A responsive CSS Grid of real projects (DEV.140 Portfolio Website, README Builder: an AI skill with a PowerShell linter, and It's a Girl's World!) on the Projects page with preview screenshots, technology tags, and JavaScript filter buttons (All, Web Dev, IT & Scripting)
 - **Interactive IT & Dev Toolkit Tabs:** Clickable skill category tabs (Frontend & Web, Linux & CLI, Hardware & Support) on the About page that dynamically switch visible panels using querySelectorAll, dataset, and aria-pressed
+- A **live character counter** under the contact form's message box that updates on every keystroke with the `input` event, tells the visitor exactly how many more characters are needed, and changes its look with CSS classes instead of hard-coded colors
 
 ## Accessibility fixes
 

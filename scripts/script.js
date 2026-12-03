@@ -109,6 +109,7 @@ if (contactForm) {
   const emailInput = document.querySelector("#email");
   const subjectInput = document.querySelector("#subject");
   const messageInput = document.querySelector("#message");
+  const messageCount = document.querySelector("#message-count");
   const formStatus = document.querySelector("#form-status");
   const requiredFields = document.querySelectorAll("#contact-form [required]");
   const submitButton = contactForm.querySelector('button[type="submit"]');
@@ -118,6 +119,40 @@ if (contactForm) {
   const web3FormsUrl = "https://api.web3forms.com/submit";
 
   const emailPattern = /^\S+@\S+\.\S+$/;
+  const minChars = 10;
+
+  // Live counter: tells the visitor how many more characters the message needs
+  function updateMessageCount() {
+    // trim() matches the submit check, so spaces alone do not count
+    const currentLength = messageInput.value.trim().length;
+    const remaining = minChars - currentLength;
+
+    if (remaining > 0) {
+      const word = remaining === 1 ? "character" : "characters";
+      messageCount.textContent =
+        currentLength +
+        " / " +
+        minChars +
+        " characters (" +
+        remaining +
+        " more " +
+        word +
+        " needed)";
+    } else {
+      messageCount.textContent =
+        currentLength + " characters. That's long enough.";
+    }
+
+    // CSS decides the look; JavaScript only adds or removes the classes
+    messageCount.classList.toggle(
+      "char-short",
+      currentLength > 0 && remaining > 0,
+    );
+    messageCount.classList.toggle("char-ready", remaining <= 0);
+  }
+
+  // Show the starting count right away
+  updateMessageCount();
 
   contactForm.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -152,10 +187,18 @@ if (contactForm) {
     }
 
     const messageValue = messageInput.value.trim();
-    if (messageValue.length < 10) {
+    if (messageValue.length < minChars) {
+      const needed = minChars - messageValue.length;
+      const word = needed === 1 ? "character" : "characters";
       showError(
         messageInput,
-        "Please enter a message (at least 10 characters).",
+        "Please enter at least " +
+          minChars +
+          " characters (" +
+          needed +
+          " more " +
+          word +
+          " needed).",
       );
       allGood = false;
     }
@@ -210,6 +253,8 @@ if (contactForm) {
             subjectInput.value = "";
           }
           messageInput.value = "";
+          // Put the counter back to its starting state
+          updateMessageCount();
         })
         .catch(function (error) {
           formStatus.classList.add("status-error");
@@ -233,6 +278,9 @@ if (contactForm) {
       clearError(field);
     });
   });
+
+  // Update the counter on every keystroke in the message box
+  messageInput.addEventListener("input", updateMessageCount);
 }
 
 // 6. GitHub profile card: live data from the free GitHub API (runs on projects.html)

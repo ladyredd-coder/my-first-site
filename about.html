@@ -249,8 +249,11 @@
               id="message"
               name="message"
               required
-              aria-describedby="message-error"
+              aria-describedby="message-count message-error"
             ></textarea>
+            <p class="char-count" id="message-count">
+              0 / 10 characters (10 more characters needed)
+            </p>
             <p class="error" id="message-error" aria-live="polite"></p>
           </div>
 
