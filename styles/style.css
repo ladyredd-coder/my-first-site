@@ -484,3 +484,26 @@ button:focus-visible {
 .char-count.char-ready {
   font-weight: 600;
 }
+
+/* Case-study button and panel inside a project card */
+.details-toggle {
+  align-self: flex-start;
+  background-color: var(--white);
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  padding: 8px 16px;
+}
+
+.case-study {
+  margin-top: 16px;
+  overflow-wrap: break-word;
+}
+
+.case-study ul {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.case-study li {
+  margin-bottom: 8px;
+}

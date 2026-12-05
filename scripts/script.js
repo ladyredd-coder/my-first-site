@@ -318,3 +318,20 @@ if (githubStatus) {
         ")";
     });
 }
+
+// 7. Case-study details: each "Case study details" button opens and closes its panel (runs on projects.html)
+const detailsButtons = document.querySelectorAll(".details-toggle");
+
+detailsButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    // aria-controls holds the id of the panel this button opens
+    const panel = document.querySelector(
+      "#" + button.getAttribute("aria-controls"),
+    );
+    // hidden is true while the panel is closed
+    const isOpening = panel.hidden;
+    panel.hidden = !isOpening;
+    // Tell screen readers whether the panel is open right now
+    button.setAttribute("aria-expanded", isOpening);
+  });
+});

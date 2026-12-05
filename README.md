@@ -44,6 +44,7 @@ _Constructive feedback, tips, and suggestions are always welcome. Feel free to e
 - **Interactive Project Showcase & Category Filter:** A responsive CSS Grid of real projects (DEV.140 Portfolio Website, README Builder: an AI skill with a PowerShell linter, and It's a Girl's World!) on the Projects page with preview screenshots, technology tags, and JavaScript filter buttons (All, Web Dev, IT & Scripting)
 - **Interactive IT & Dev Toolkit Tabs:** Clickable skill category tabs (Frontend & Web, Linux & CLI, Hardware & Support) on the About page that dynamically switch visible panels using querySelectorAll, dataset, and aria-pressed
 - A **live character counter** under the contact form's message box that updates on every keystroke with the `input` event, counts only real characters (not spaces) with a `for` loop, tells the visitor exactly how many more are needed, and changes its look with CSS classes instead of hard-coded colors
+- **Expandable Project Case Studies:** "Case study details" buttons on the project cards that open and close a Problem / Solution / Verification panel, using a real button, `aria-expanded`, and `aria-controls`, the same pattern as the menu button
 
 ## Accessibility fixes
 
@@ -51,8 +52,7 @@ _Constructive feedback, tips, and suggestions are always welcome. Feel free to e
 - Added a visible gold focus ring to links, form boxes, and the Send button, so keyboard users can always see where they are on the page.
 - Fixed a layout overflow by correcting the element that caused it instead of hiding it with `overflow-x: hidden`, so content is not cut off at 200% zoom or on narrow screens.
 - Added a meta description to my pages, so search results describe what each page is about.
-
-WAVE shows 0 errors and 0 contrast errors on my Home, Projects, and About pages, and every text and background pair passes WCAG AA in the WebAIM Contrast Checker.
+- WAVE shows 0 errors and 0 contrast errors on my Home, Projects, and About pages, and every text and background pair passes WCAG AA in the WebAIM Contrast Checker.
 
 ## Design choices
 
