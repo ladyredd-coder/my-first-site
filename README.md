@@ -41,10 +41,25 @@ _Constructive feedback, tips, and suggestions are always welcome. Feel free to e
 - A **GitHub profile footnote** in the footer of the Projects page that uses `fetch` with the free GitHub API to show my name, username, and live count of public repositories, with error handling using `response.ok` and `.catch`
 - **Split Hero Layouts:** Side-by-side Flexbox hero banners on the Home and About pages pairing my headshot with introductory text and call-to-action buttons (View My Projects and Contact Me)
 - **Persistent Dark / Light Mode Toggle:** A theme switcher in the navigation bar that toggles `body.dark` CSS variables and remembers the visitor's choice across pages using `localStorage`. The button's label changes to say what the next click will do.
-- **Interactive Project Showcase & Category Filter:** A responsive CSS Grid of real projects (DEV.140 Portfolio Website, README Builder: an AI skill with a PowerShell linter, and It's a Girl's World!) on the Projects page with preview screenshots, technology tags, and JavaScript filter buttons (All, Web Dev, IT & Scripting)
+- **Interactive Project Showcase & Category Filter:** A responsive CSS Grid of real projects (DEV.140 Portfolio Website, [README Builder](https://github.com/ladyredd-coder/readme-builder): an AI skill with a PowerShell linter, and It's a Girl's World!) on the Projects page with preview screenshots, technology tags, and JavaScript filter buttons (All, Web Dev, IT & Scripting)
 - **Interactive IT & Dev Toolkit Tabs:** Clickable skill category tabs (Frontend & Web, Linux & CLI, Hardware & Support) on the About page that dynamically switch visible panels using querySelectorAll, dataset, and aria-pressed
 - A **live character counter** under the contact form's message box that updates on every keystroke with the `input` event, counts only real characters (not spaces) with a `for` loop, tells the visitor exactly how many more are needed, and changes its look with CSS classes instead of hard-coded colors
 - **Expandable Project Case Studies:** "Case study details" buttons on the project cards that open and close a Problem / Solution / Verification panel, using a real button, `aria-expanded`, and `aria-controls`, the same pattern as the menu button
+
+## Project structure
+
+```text
+my-first-site/
+  index.html
+  projects.html
+  about.html
+  README.md
+  styles/
+    style.css
+  scripts/
+    script.js
+  images/
+```
 
 ## Accessibility fixes
 
